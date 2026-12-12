@@ -1,0 +1,17 @@
+[profile.default]
+src = "contracts"
+test = "test"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.39"
+evm_version = "cancun" # pinned: BNB Chain supports Cancun; a newer solc default may not be supported
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+
+[profile.default.fuzz]
+runs = 256
+
+[profile.default.invariant]
+# Expected pool reverts are classified in the handlers. A failure of a handler itself always fails the run.
+fail_on_revert = true
